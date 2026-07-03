@@ -216,3 +216,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Google OAuth client secrets / tokens -- never commit these, each user
+# generates their own via Google Cloud Console.
+credentials.json
+token.json
+storage_token.json
+
+# macOS
+.DS_Store
+*.gmail_attachments_state.json
+

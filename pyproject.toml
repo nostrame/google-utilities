@@ -1,0 +1,24 @@
+[project]
+name = "google-utilities"
+version = "0.1.0"
+description = "Utilities to manage Google services"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "google-api-python-client>=2.100.0",
+    "google-auth-httplib2>=0.2.0",
+    "google-auth-oauthlib>=1.2.0",
+    "click>=8.1",
+    "flask>=3.0",
+]
+
+[project.scripts]
+gmail-attachments = "google_utilities.gmail_attachments.cli:cli"
+google-storage-usage = "google_utilities.storage_usage.cli:storage_usage"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
