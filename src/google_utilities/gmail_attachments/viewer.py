@@ -20,7 +20,7 @@ PAGE_TEMPLATE = """
 <!doctype html>
 <html>
 <head>
-  <title>Gmail Attachments -- {{ count }} item(s)</title>
+  <title>{{ title }} -- {{ count }} item(s)</title>
   <style>
     body { font-family: sans-serif; background: #111; color: #eee; margin: 1.5rem; }
     h1 { font-size: 1.1rem; font-weight: normal; color: #999; }
@@ -239,7 +239,7 @@ def _grouped_by_year_month(dates: dict):
     return sorted(groups.items())
 
 
-def create_app(directory: Path) -> Flask:
+def create_app(directory: Path, title: str = "Gmail Attachments") -> Flask:
     directory = directory.resolve()
     app = Flask(__name__)
 
@@ -272,6 +272,7 @@ def create_app(directory: Path) -> Flask:
         all_is_video = [is_video_map[name] for name in all_filenames]
         return render_template_string(
             PAGE_TEMPLATE,
+            title=title,
             directory=str(directory),
             count=len(dates),
             groups=groups,
@@ -294,5 +295,5 @@ def create_app(directory: Path) -> Flask:
     return app
 
 
-def run_viewer(directory: Path, host="127.0.0.1", port=5000):
-    create_app(Path(directory)).run(host=host, port=port)
+def run_viewer(directory: Path, host="127.0.0.1", port=5000, title: str = "Gmail Attachments"):
+    create_app(Path(directory), title=title).run(host=host, port=port)

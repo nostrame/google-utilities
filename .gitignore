@@ -226,4 +226,17 @@ storage_token.json
 # macOS
 .DS_Store
 *.gmail_attachments_state.json
+*.google_photos_export_state.json
+
+# Google Takeout export zips -- large personal data, never commit.
+google_drive_zip_files/
+
+# Saved Takeout pages, scraped download URLs, and exported session
+# cookies -- tied to a personal Google account, never commit.
+html.html
+takeout.html
+takeout_download_urls.txt
+takeout_console_downloader.js
+cookies.txt
+*.swp
 

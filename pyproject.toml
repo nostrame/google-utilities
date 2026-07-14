@@ -15,6 +15,7 @@ dependencies = [
 [project.scripts]
 gmail-attachments = "google_utilities.gmail_attachments.cli:cli"
 google-storage-usage = "google_utilities.storage_usage.cli:storage_usage"
+google-photos-export = "google_utilities.photos_export.cli:cli"
 
 [build-system]
 requires = ["setuptools>=68", "wheel"]
